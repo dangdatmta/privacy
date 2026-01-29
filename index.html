@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Auto Meta Extension</title>
+    <meta name="description"
+        content="Privacy Policy for Auto Meta Extension - A Chrome extension for automating Meta AI media generation">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0066FF;
+            --primary-light: #E6F0FF;
+            --text-primary: #1A1A2E;
+            --text-secondary: #64748B;
+            --background: #FAFBFF;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .last-updated {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* Navigation */
+        .nav-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-card h3 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            padding: 8px 16px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Sections */
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2 .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section h2 .icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary-color);
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+        }
+
+        .section li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        .section li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .section li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #E6F0FF 0%, #F0F7FF 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-box p {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Success Box */
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
+            border-left: 4px solid var(--success-color);
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .success-box p {
+            color: #065F46;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Table */
+        .permission-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .permission-table th,
+        .permission-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .permission-table th {
+            background: var(--primary-light);
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .permission-table td {
+            color: var(--text-secondary);
+        }
+
+        .permission-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .permission-table code {
+            background: var(--primary-light);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.875rem;
+            color: var(--primary-color);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .contact-card h2 {
+            color: white;
+            justify-content: center;
+        }
+
+        .contact-card p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .contact-card a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            .section {
+                padding: 24px;
+            }
+
+            .section h2 {
+                font-size: 1.25rem;
+            }
+
+            .permission-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .nav-links a {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+            </div>
+            <h1>Privacy Policy</h1>
+            <p>Auto Meta Extension - Automating Meta AI Media Generation</p>
+            <div class="last-updated">Last Updated: January 29, 2026</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="nav-card">
+            <h3>Quick Navigation</h3>
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#data-collection">Data Collection</a>
+                <a href="#permissions">Permissions</a>
+                <a href="#data-storage">Data Storage</a>
+                <a href="#data-sharing">Data Sharing</a>
+                <a href="#security">Security</a>
+                <a href="#rights">Your Rights</a>
+                <a href="#changes">Policy Changes</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <section id="overview" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="16" x2="12" y2="12" />
+                        <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                </span>
+                Overview
+            </h2>
+            <p>Auto Meta Extension ("the Extension", "we", "our", or "us") is committed to protecting your privacy. This
+                Privacy Policy explains how we handle information when you use our Chrome browser extension for
+                automating Meta AI media generation.</p>
+            <div class="highlight-box">
+                <p>🔒 We do not collect, store, or transmit any personal data to external servers. All data remains
+                    locally on your device.</p>
+            </div>
+        </section>
+
+        <section id="data-collection" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                </span>
+                Information We Collect
+            </h2>
+            <p>The Extension is designed with privacy as a priority. We collect minimal information necessary for the
+                extension to function:</p>
+
+            <p><strong>Information stored locally on your device:</strong></p>
+            <ul>
+                <li><strong>Prompts and Templates:</strong> Text prompts you create for generating images or videos are
+                    stored locally in your browser's storage.</li>
+                <li><strong>User Preferences:</strong> Your settings and preferences (such as language preferences,
+                    delay settings) are stored locally.</li>
+                <li><strong>Generated Content References:</strong> References to media generated through Meta AI are
+                    stored temporarily to facilitate downloads.</li>
+            </ul>
+
+            <div class="success-box">
+                <p>✓ We do NOT collect personal information such as your name, email, or browsing history outside of
+                    Meta AI.</p>
+            </div>
+        </section>
+
+        <section id="permissions" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </span>
+                Extension Permissions
+            </h2>
+            <p>Our extension requests the following permissions to provide its functionality:</p>
+
+            <table class="permission-table">
+                <thead>
+                    <tr>
+                        <th>Permission</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>storage</code></td>
+                        <td>To save your prompts, preferences, and settings locally on your device.</td>
+                    </tr>
+                    <tr>
+                        <td><code>activeTab</code></td>
+                        <td>To interact with the current Meta AI tab when you activate the extension.</td>
+                    </tr>
+                    <tr>
+                        <td><code>scripting</code></td>
+                        <td>To automate interactions with Meta AI for generating images and videos.</td>
+                    </tr>
+                    <tr>
+                        <td><code>alarms</code></td>
+                        <td>To schedule and manage batch processing of prompts.</td>
+                    </tr>
+                    <tr>
+                        <td><code>sidePanel</code></td>
+                        <td>To display the extension's control panel alongside Meta AI.</td>
+                    </tr>
+                    <tr>
+                        <td><code>tabs</code></td>
+                        <td>To detect when you're on a Meta AI page and activate the extension.</td>
+                    </tr>
+                    <tr>
+                        <td><code>downloads</code></td>
+                        <td>To enable downloading of generated images and videos to your device.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Host Permissions:</strong> The extension only operates on <code>https://meta.ai/*</code> and
+                <code>https://www.meta.ai/*</code> domains. It does not access any other websites.</p>
+        </section>
+
+        <section id="data-storage" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <ellipse cx="12" cy="5" rx="9" ry="3" />
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                    </svg>
+                </span>
+                Data Storage
+            </h2>
+            <p>All data is stored locally on your device using Chrome's built-in storage APIs:</p>
+            <ul>
+                <li><strong>Local Storage:</strong> Your prompts, settings, and preferences remain on your device.</li>
+                <li><strong>No Cloud Sync:</strong> We do not sync your data to any cloud servers or third-party
+                    services.</li>
+                <li><strong>No External Databases:</strong> We do not maintain any external databases containing user
+                    information.</li>
+            </ul>
+            <p>You can clear all extension data at any time by removing the extension or clearing your browser data.</p>
+        </section>
+
+        <section id="data-sharing" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                    </svg>
+                </span>
+                Data Sharing
+            </h2>
+            <p>We do not share, sell, rent, or trade any user information with third parties. Specifically:</p>
+            <ul>
+                <li>We do <strong>not</strong> send any data to our servers or any third-party servers.</li>
+                <li>We do <strong>not</strong> use analytics or tracking services.</li>
+                <li>We do <strong>not</strong> display advertisements.</li>
+                <li>We do <strong>not</strong> collect usage statistics.</li>
+            </ul>
+            <p>The only external communication is between your browser and Meta AI's servers, which is governed by <a
+                    href="https://www.meta.com/legal/privacy-policy/" target="_blank" rel="noopener">Meta's Privacy
+                    Policy</a>.</p>
+        </section>
+
+        <section id="security" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </span>
+                Security
+            </h2>
+            <p>We take the security of your data seriously:</p>
+            <ul>
+                <li>All data is stored locally in your browser's secure storage.</li>
+                <li>The extension runs only on Meta AI domains, limiting exposure.</li>
+                <li>We follow Chrome Extension best practices for security.</li>
+                <li>No external network requests are made by the extension itself.</li>
+            </ul>
+        </section>
+
+        <section id="rights" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="8.5" cy="7" r="4" />
+                        <polyline points="17 11 19 13 23 9" />
+                    </svg>
+                </span>
+                Your Rights
+            </h2>
+            <p>You have complete control over your data:</p>
+            <ul>
+                <li><strong>Access:</strong> All your data is stored locally and accessible through Chrome's extension
+                    settings.</li>
+                <li><strong>Delete:</strong> You can delete all data by uninstalling the extension or clearing Chrome's
+                    extension data.</li>
+                <li><strong>Export:</strong> You can export your prompts using the extension's built-in export feature.
+                </li>
+                <li><strong>Control:</strong> You can disable or uninstall the extension at any time.</li>
+            </ul>
+        </section>
+
+        <section id="changes" class="section">
+            <h2>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                </span>
+                Changes to This Policy
+            </h2>
+            <p>We may update this Privacy Policy from time to time. When we do, we will:</p>
+            <ul>
+                <li>Update the "Last Updated" date at the top of this page.</li>
+                <li>Notify users through the extension update notes if there are significant changes.</li>
+            </ul>
+            <p>We encourage you to review this Privacy Policy periodically to stay informed about how we protect your
+                information.</p>
+        </section>
+
+        <section id="contact" class="section contact-card">
+            <h2>
+                <span class="icon" style="background: rgba(255,255,255,0.2);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                </span>
+                Contact Us
+            </h2>
+            <p>If you have any questions or concerns about this Privacy Policy or our practices, please contact us at:
+            </p>
+            <p><strong>Email:</strong> <a href="mailto:mjew781@gmail.com">mjew781@gmail.com</a></p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Auto Meta Extension. All rights reserved.</p>
+        <p>This extension is not affiliated with or endorsed by Meta Platforms, Inc.</p>
+    </footer>
+</body>
+
+</html>
